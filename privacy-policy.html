@@ -1,72 +1,363 @@
+
 <!DOCTYPE html>
 <html lang="gu">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#060B1D" />
-  <title>ગોપનીયતા નીતિ (Privacy Policy) | DEVYOM (દેવયોમ)</title>
+  <meta name="description" content="DEVYOM એપ્લિકેશન અને વેબસાઇટની ગોપનીયતા નીતિ." />
+  <title>ગોપનીયતા નીતિ | DEVYOM</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
+
   <style>
-    .policy-container { padding: 38px; max-width: 900px; margin: 0 auto; }
-    .policy-container h1 { color: var(--gold-light); font-size: clamp(1.5rem, 3vw, 2rem); margin: 8px 0; }
-    .policy-date { color: var(--text-muted); font-size: 0.9rem; }
-    .policy-container section { margin-top: 24px; padding-top: 16px; border-top: 1px solid rgba(229, 185, 76, 0.14); }
-    .policy-container h2 { color: var(--gold); font-size: 1.15rem; margin-bottom: 8px; }
-    .policy-container p, .policy-container li { color: var(--text-muted); font-size: 0.96rem; line-height: 1.8; }
-    .policy-container ul { padding-left: 22px; margin-top: 8px; display: grid; gap: 6px; }
-    @media (max-width: 768px) { .policy-container { padding: 24px 18px; } }
+    .policy-content {
+      max-width: 950px;
+      margin: 45px auto;
+      padding: 0 18px;
+    }
+    .policy-card {
+      padding: 28px;
+      margin-bottom: 22px;
+      border-radius: 16px;
+    }
+    .policy-card h2 {
+      color: #E5B94C;
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+    }
+    .policy-card p,
+    .policy-card li {
+      line-height: 1.9;
+      margin-bottom: 10px;
+    }
+    .policy-card ul {
+      padding-left: 24px;
+    }
+    .policy-date {
+      text-align: center;
+      margin: 15px 0 30px;
+      opacity: .85;
+    }
+    .policy-card a {
+      color: #E5B94C;
+      overflow-wrap: anywhere;
+    }
   </style>
 </head>
+
 <body>
-  <header class="site-header">
-    <div class="container nav-container">
-      <a href="index.html" class="brand-logo">
-        <div class="logo-frame">
-          <img src="images/logo/devyom-logo.png" alt="DEVYOM Logo" class="has-fallback" />
-          <svg class="fallback-box logo-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <circle cx="60" cy="60" r="54" fill="#08112B" stroke="#E5B94C" stroke-width="3"/>
-            <path d="M40 77 V53 Q60 36 80 53 V77 Z" fill="#08112B" stroke="#E5B94C" stroke-width="2"/>
-            <path d="M60 44 L64 52 H56 Z" fill="#E5B94C"/><rect x="55" y="52" width="10" height="16" fill="#C99636"/>
-            <path d="M51 70 Q60 76 69 70 Z" fill="#E5B94C"/>
-            <path d="M60 60 C62.5 63.5 62.5 67 60 68.5 C57.5 67 57.5 63.5 60 60 Z" fill="#FFF3C4"/>
-          </svg>
-        </div>
-        <div class="brand-text"><span class="brand-title">DEVYOM <small>(દેવયોમ)</small></span><span class="brand-subtitle">દિવ્ય ભક્તિ</span></div>
-      </a>
-      <a href="index.html" class="btn btn-outline">← હોમ પર પાછા જાઓ</a>
-    </div>
-  </header>
 
-  <main class="section">
+<header class="site-header">
+  <div class="container nav-container">
+    <a href="index.html" class="brand-logo" aria-label="DEVYOM Home">
+      <div class="brand-text">
+        <span class="brand-title">DEVYOM <small>(દેવયોમ)</small></span>
+        <span class="brand-subtitle">દિવ્ય ભક્તિ</span>
+      </div>
+    </a>
+
+    <nav class="primary-nav" aria-label="મુખ્ય નેવિગેશન">
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link">હોમ</a></li>
+        <li><a href="index.html#about" class="nav-link">એપ વિશે</a></li>
+        <li><a href="index.html#contact" class="nav-link">સંપર્ક</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="section">
     <div class="container">
-      <article class="royal-card policy-container">
-        <span class="section-kicker">કાયદેસર માહિતી</span>
-        <h1>DEVYOM – ગોપનીયતા નીતિ (Privacy Policy)</h1>
-        <p class="policy-date">અસરકારક તારીખ: [તારીખ ઉમેરો]</p>
-        <div class="gold-divider"><span></span><i class="diamond"></i><span></span></div>
-        <section><h2>1. પરિચય (Introduction)</h2><p><strong>DEVYOM (દેવયોમ)</strong> એન્ડ્રોઇડ એપ્લિકેશન અને તેની ઓફિશિયલ વેબસાઇટનો ઉપયોગ કરવા બદલ આભાર. આ ગોપનીયતા નીતિ સ્પષ્ટ કરે છે કે એપ્લિકેશનના ઉપયોગ દરમિયાન તમારી માહિતીનું સંચાલન કેવી રીતે થાય છે.</p></section>
-        <section><h2>2. માહિતીનું એકત્રીકરણ (Data Collection)</h2><p>વાંચન પસંદગીઓ, બુકમાર્ક્સ, અક્ષરનું કદ અથવા જાપ કાઉન્ટર પ્રગતિ તમારા ઉપકરણ પર સ્થાનિક રીતે (Local Storage) સંગ્રહિત થઈ શકે છે. [જો કોઈ એકાઉન્ટ લોગિન કે ક્લાઉડ સિંક હોય તો તેની ચોક્કસ વિગત અહીં ઉમેરો.]</p></section>
-        <section><h2>3. એપ્લિકેશન પરવાનગીઓ (App Permissions)</h2><p>એપ્લિકેશન માત્ર જરૂરી પરવાનગીઓ જ માંગી શકે છે:</p><ul><li>ઇન્ટરનેટ ઍક્સેસ (જો ઓનલાઇન સામગ્રી કે અપડેટ્સ માટે જરૂરી હોય).</li><li>[એપ્લિકેશનમાં વપરાયેલી અન્ય વાસ્તવિક પરવાનગીઓ અહીં પુષ્ટિ કરીને ઉમેરો.]</li></ul></section>
-        <section><h2>4. માહિતીનો ઉપયોગ (Data Usage)</h2><p>સંગ્રહિત સેટિંગ્સનો ઉપયોગ ફક્ત વપરાશકર્તાને વધુ સારો ભક્તિ વાંચન અને જાપ અનુભવ આપવા માટે થાય છે.</p></section>
-        <section><h2>5. તૃતીય-પક્ષ સેવાઓ (Third-Party Services)</h2><p>[જો એપ Google Play Services, Firebase કે Analytics નો ઉપયોગ કરતી હોય, તો તેની વિગત અહીં ઉમેરો; ન હોય તો તે સ્પષ્ટ કરો.]</p></section>
-        <section><h2>6. જાહેરાતો (Advertising)</h2><p>[એપમાં જાહેરાતો દર્શાવવામાં આવે છે કે એપ જાહેરાત-મુક્ત (Ad-free) છે, તેની સાચી સ્થિતિ અહીં ઉમેરો.]</p></section>
-        <section><h2>7. ડેટા સુરક્ષા (Data Security)</h2><p>[એપ્લિકેશન જે સુરક્ષા પદ્ધતિઓનો વાસ્તવિક ઉપયોગ કરે છે — જેમ કે સ્થાનિક સ્ટોરેજ અથવા HTTPS — તેની સચોટ વિગત અહીં લખો.]</p></section>
-        <section><h2>8. બાળકોની ગોપનીયતા (Children's Privacy)</h2><p>અમે જાણીજોઈને ૧૩ વર્ષથી ઓછી ઉંમરના બાળકો પાસેથી કોઈ વ્યક્તિગત ઓળખની માહિતી એકત્રિત કરતા નથી.</p></section>
-        <section><h2>9. નીતિમાં ફેરફાર (Policy Updates)</h2><p>સમયાંતરે આ નીતિમાં સુધારો કરવામાં આવી શકે છે, જે અપડેટેડ તારીખ સાથે અહીં પ્રકાશિત થશે.</p></section>
-        <section><h2>10. સંપર્ક વિગતો (Contact Details)</h2><p>ઈમેલ: <strong>[તમારો ઓફિશિયલ સંપર્ક ઈમેલ ઉમેરો]</strong><br />ડેવલપર / સંસ્થા: <strong>[ડેવલપરનું નામ ઉમેરો]</strong></p></section>
-      </article>
-    </div>
-  </main>
+      <div class="section-header">
+        <span class="section-kicker">DEVYOM · PRIVACY</span>
+        <h1 class="section-title">ગોપનીયતા નીતિ</h1>
+        <p class="section-subtitle">
+          તમારી ગોપનીયતા અને વ્યક્તિગત માહિતીની સુરક્ષા અમારા માટે મહત્વપૂર્ણ છે.
+        </p>
+      </div>
 
-  <footer class="site-footer">
-    <div class="container footer-bottom"><p>© <span id="currentYear"></span> DEVYOM (દેવયોમ). સર્વ હક્ક અબાધિત.</p><p><a href="index.html">હોમ પેજ પર જાઓ</a></p></div>
-  </footer>
-  <script>
-    document.getElementById("currentYear").textContent = new Date().getFullYear();
-    document.querySelectorAll("img.has-fallback").forEach((i) => { const h = () => i.classList.add("is-missing"); i.addEventListener("error", h); if (i.complete && i.naturalWidth === 0) h(); });
-  </script>
+      <p class="policy-date">
+        અમલમાં આવ્યાની તારીખ: ૩૦ નવેમ્બર, ૨૦૨૬
+        <br />
+        છેલ્લે અપડેટ: ૩૦ નવેમ્બર, ૨૦૨૬
+      </p>
+
+      <div class="policy-content">
+
+        <section class="royal-card policy-card">
+          <h2>૧. પરિચય</h2>
+          <p>
+            DEVYOM (દેવયોમ) એક ગુજરાતી આધ્યાત્મિક અને ભક્તિ આધારિત Android એપ્લિકેશન તથા તેની સત્તાવાર વેબસાઇટ છે.
+            આ નીતિ સમજાવે છે કે એપ્લિકેશન અને વેબસાઇટનો ઉપયોગ કરતી વખતે કઈ માહિતી એકત્રિત થઈ શકે છે,
+            તેનો ઉપયોગ શા માટે થાય છે અને તે કેવી રીતે સંભાળવામાં આવે છે.
+          </p>
+          <p>
+            DEVYOMનો ઉપયોગ કરીને તમે આ ગોપનીયતા નીતિમાં વર્ણવેલી માહિતી અને વ્યવસ્થાઓથી પરિચિત થાઓ છો.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૨. હાલની એકાઉન્ટ વ્યવસ્થા</h2>
+          <p>
+            હાલમાં DEVYOM એપ્લિકેશનમાં Login, Registration અથવા વ્યક્તિગત Account બનાવવાની સુવિધા ઉપલબ્ધ નથી.
+            એપ્લિકેશનની મુખ્ય સુવિધાઓનો ઉપયોગ કરવા માટે Account બનાવવાની જરૂર નથી.
+          </p>
+          <p>
+            ભવિષ્યમાં Account, Cloud Sync અથવા અન્ય ઓનલાઇન સુવિધાઓ ઉમેરવામાં આવે તો,
+            તે સુવિધાઓ માટે જરૂરી માહિતી, તેનો ઉપયોગ અને સંબંધિત ગોપનીયતા વ્યવસ્થા આ નીતિમાં અપડેટ કરવામાં આવશે.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૩. એપ્લિકેશનમાં સંગ્રહાતી માહિતી</h2>
+          <p>
+            DEVYOMની હાલની સુવિધાઓ માટે કેટલીક માહિતી તમારા Android ફોનમાં સ્થાનિક રીતે સંગ્રહિત થઈ શકે છે.
+            તેમાં નીચેની માહિતીનો સમાવેશ થઈ શકે છે:
+          </p>
+          <ul>
+            <li>વાંચન સંબંધિત પસંદગીઓ અને અક્ષરનું કદ.</li>
+            <li>સાચવેલા અધ્યાયો અને બુકમાર્ક.</li>
+            <li>જાપ કાઉન્ટર અને જાપની પ્રગતિ.</li>
+            <li>એપ્લિકેશનની કેટલીક પસંદગીઓ અને સેટિંગ્સ.</li>
+          </ul>
+          <p>
+            DEVYOM હાલમાં આ વાંચન અને જાપની પ્રગતિ માટે પોતાનું User Account અથવા Cloud Sync ચલાવતું નથી.
+            આ માહિતી એપ્લિકેશનના સ્થાનિક સંગ્રહમાં રાખવામાં આવે છે.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૪. Android Backup</h2>
+          <p>
+            DEVYOM એપ્લિકેશનમાં Androidનું Auto Backup સક્રિય હોઈ શકે છે.
+            Androidની Backup સુવિધા અને તમારા ઉપકરણની સેટિંગ્સ મુજબ એપ્લિકેશનનો પાત્ર ડેટા
+            Google Account સાથે જોડાયેલી Backup સુવિધામાં સંગ્રહિત થઈ શકે છે.
+          </p>
+          <p>
+            કયો ડેટા Backup થાય છે અને કેટલો સમય ઉપલબ્ધ રહે છે તે Androidની Backup વ્યવસ્થા,
+            ઉપકરણની સેટિંગ્સ અને Googleની નીતિઓ પર આધારિત છે.
+          </p>
+          <p>
+            Backup વ્યવસ્થા અંગે વધુ માહિતી માટે
+            <a href="https://support.google.com/android/answer/2819582" target="_blank" rel="noopener noreferrer">
+              Android Backup માર્ગદર્શિકા
+            </a>
+            જુઓ.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૫. જાહેરાતો અને Google AdMob</h2>
+          <p>
+            DEVYOM એપ્લિકેશનમાં જાહેરાતો દર્શાવવા માટે Google AdMobનો ઉપયોગ કરવામાં આવે છે.
+            જાહેરાતો પ્રદર્શિત કરવા, તેની કામગીરી માપવા અને જાહેરાત સેવાઓ સુધારવા માટે
+            Google તથા તેની જાહેરાત સેવાઓ કેટલીક માહિતી એકત્રિત અથવા ઉપયોગ કરી શકે છે.
+          </p>
+          <p>આ માહિતીમાં પરિસ્થિતિ અનુસાર નીચેની બાબતોનો સમાવેશ થઈ શકે છે:</p>
+          <ul>
+            <li>IP Address અને તે પરથી અંદાજિત સ્થાન.</li>
+            <li>Android Advertising ID અને App Set ID જેવા ઉપકરણ ઓળખકર્તા.</li>
+            <li>એપ્લિકેશન સાથેની ક્રિયાપ્રતિક્રિયા અને જાહેરાત સંબંધિત માહિતી.</li>
+            <li>Crash Logs અને અન્ય Diagnostic માહિતી.</li>
+          </ul>
+          <p>
+            કઈ માહિતી એકત્રિત થાય છે તે SDKની આવૃત્તિ, ઉપકરણની સેટિંગ્સ,
+            Googleની સેવાઓ અને લાગુ પડતી જાહેરાત પસંદગીઓ પર આધારિત હોઈ શકે છે.
+          </p>
+          <p>
+            Googleની ગોપનીયતા નીતિ:
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+              https://policies.google.com/privacy
+            </a>
+          </p>
+          <p>
+            Googleની જાહેરાત સેટિંગ્સ:
+            <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">
+              https://adssettings.google.com/
+            </a>
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૬. એપ્લિકેશનની પરવાનગીઓ</h2>
+          <p>
+            DEVYOMની હાલની Android એપ્લિકેશનમાં નીચેની મુખ્ય Network Permissions જાહેર કરવામાં આવી છે:
+          </p>
+          <ul>
+            <li><strong>INTERNET:</strong> ઇન્ટરનેટ કનેક્શન દ્વારા જરૂરી ઓનલાઇન સેવાઓ અને જાહેરાતો લોડ કરવા.</li>
+            <li><strong>ACCESS_NETWORK_STATE:</strong> નેટવર્ક કનેક્શનની સ્થિતિ જાણવા.</li>
+          </ul>
+          <p>
+            Google AdMob જેવા SDK પોતાની કાર્યપદ્ધતિ અનુસાર વધારાની પરવાનગીઓ અથવા ડેટા ઍક્સેસની
+            જરૂરિયાત રાખી શકે છે. વાસ્તવિક પરવાનગીઓ એપ્લિકેશનના અંતિમ Android Manifest અને
+            SDK પર આધારિત રહેશે.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૭. વેબસાઇટ અને તૃતીય પક્ષની સેવાઓ</h2>
+          <p>
+            DEVYOMની સત્તાવાર વેબસાઇટ પર Google Fontsનો ઉપયોગ થાય છે.
+            Fonts લોડ કરતી વખતે તમારા બ્રાઉઝર દ્વારા Googleની સર્વિસ સાથે કનેક્શન થઈ શકે છે.
+            તે દરમિયાન IP Address અને ટેક્નિકલ Request માહિતી જેવી વિગતો Google દ્વારા
+            તેની પોતાની નીતિ અનુસાર પ્રક્રિયા થઈ શકે છે.
+          </p>
+          <p>
+            વેબસાઇટના હાલ તપાસેલા HTML અને JavaScript કોડમાં Google Analytics અથવા
+            Google Tag Managerનો સ્પષ્ટ કોડ મળ્યો નથી.
+            જો ભવિષ્યમાં Analytics અથવા અન્ય Tracking સેવાઓ ઉમેરવામાં આવશે તો
+            આ ગોપનીયતા નીતિ અપડેટ કરવામાં આવશે.
+          </p>
+          <p>
+            Google Fonts વિશે વધુ માહિતી:
+            <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener noreferrer">
+              Google Fonts Privacy FAQ
+            </a>
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૮. માહિતીનો ઉપયોગ અને વહેંચણી</h2>
+          <p>
+            DEVYOM પોતાની તરફથી વપરાશકર્તાનો વાંચન અથવા જાપનો સ્થાનિક ડેટા વેચતું નથી.
+            એપ્લિકેશનની જાહેરાત અને જરૂરી ઓનલાઇન સેવાઓ માટે Google જેવી તૃતીય પક્ષ સેવાઓ
+            તેમની પોતાની નીતિઓ મુજબ માહિતી પ્રક્રિયા કરી શકે છે.
+          </p>
+          <p>
+            DEVYOM હાલમાં પોતાની તરફથી User Account આધારિત વ્યક્તિગત પ્રોફાઇલ અથવા
+            Cloud Sync સેવા ચલાવતું નથી.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૯. ડેટા સંગ્રહ, કાઢી નાખવો અને Backup</h2>
+          <p>
+            એપ્લિકેશનનો સ્થાનિક ડેટા તમારા ઉપકરણમાં રહી શકે છે.
+            તમે Androidની App Storage સેટિંગ્સ દ્વારા એપ્લિકેશનનો સ્થાનિક ડેટા સાફ કરી શકો છો
+            અથવા એપ્લિકેશન Uninstall કરી શકો છો.
+          </p>
+          <p>
+            જોકે Android Backup સક્રિય હોય તો અગાઉનો Backup અલગથી ઉપલબ્ધ રહી શકે છે
+            અથવા ઉપકરણમાં પુનઃસ્થાપિત થઈ શકે છે. Backupની ઉપલબ્ધતા અને તેને કાઢી નાખવાની
+            પ્રક્રિયા Google અને Androidની સેટિંગ્સ પર આધારિત છે.
+          </p>
+          <p>
+            AdMob દ્વારા એકત્રિત માહિતી માટે Googleની પોતાની સંગ્રહ અને કાઢી નાખવાની નીતિઓ લાગુ પડે છે.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૧૦. માહિતીની સુરક્ષા</h2>
+          <p>
+            અમે એપ્લિકેશન અને વેબસાઇટને સુરક્ષિત રાખવા યોગ્ય તકેદારી રાખવાનો પ્રયત્ન કરીએ છીએ.
+            તેમ છતાં ઇન્ટરનેટ, મોબાઇલ ઉપકરણ અથવા તૃતીય પક્ષની સેવાઓ દ્વારા માહિતીના પ્રસારણમાં
+            સંપૂર્ણ સુરક્ષાની ખાતરી આપી શકાતી નથી.
+          </p>
+          <p>
+            Google જેવી તૃતીય પક્ષ સેવાઓ પોતાની સુરક્ષા વ્યવસ્થા અને નીતિઓ અનુસાર કાર્ય કરે છે.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૧૧. બાળકોની ગોપનીયતા</h2>
+          <p>
+            DEVYOM કોઈ બાળક પાસેથી જાણીજોઈને વ્યક્તિગત માહિતી મેળવવા માટે Account અથવા
+            Registration સુવિધા પ્રદાન કરતું નથી.
+            બાળકો એપ્લિકેશનનો ઉપયોગ વાલી અથવા માતા-પિતાની યોગ્ય દેખરેખ હેઠળ કરે તે સલાહભર્યું છે.
+          </p>
+          <p>
+            જો તમને લાગે કે કોઈ બાળકની વ્યક્તિગત માહિતી અમારી સાથે શેર થઈ છે,
+            તો કૃપા કરીને અમારો સંપર્ક કરો.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૧૨. વપરાશકર્તાના અધિકારો</h2>
+          <p>
+            તમારી ગોપનીયતા સંબંધિત પ્રશ્નો, સૂચનો અથવા માહિતી અંગેની વિનંતી માટે
+            તમે નીચે આપેલા ઈમેઇલ સરનામે અમારો સંપર્ક કરી શકો છો.
+          </p>
+          <p>
+            તૃતીય પક્ષ સેવાઓ દ્વારા પ્રક્રિયા થતી માહિતી માટે સંબંધિત સેવા પ્રદાતાની
+            ગોપનીયતા અને ડેટા નિયંત્રણ વ્યવસ્થાઓ પણ લાગુ પડે છે.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૧૩. ગોપનીયતા નીતિમાં ફેરફાર</h2>
+          <p>
+            DEVYOMમાં નવી સુવિધાઓ, Account વ્યવસ્થા, Cloud Sync, Analytics અથવા અન્ય
+            તૃતીય પક્ષ સેવાઓ ઉમેરવામાં આવે ત્યારે આ નીતિમાં ફેરફાર થઈ શકે છે.
+          </p>
+          <p>
+            કોઈપણ ફેરફાર આ જ પેજ પર નવી અપડેટ તારીખ સાથે પ્રકાશિત કરવામાં આવશે.
+            વપરાશકર્તાઓને સમયાંતરે આ પેજ તપાસવાની સલાહ આપવામાં આવે છે.
+          </p>
+        </section>
+
+        <section class="royal-card policy-card">
+          <h2>૧૪. અમારો સંપર્ક કરો</h2>
+          <p>
+            DEVYOMની ગોપનીયતા નીતિ અથવા ડેટા સંબંધિત કોઈ પ્રશ્ન હોય તો અમારો સંપર્ક કરો:
+          </p>
+          <p><strong>સેવા:</strong> DEVYOM (દેવયોમ)</p>
+          <p>
+            <strong>ઈમેઇલ:</strong>
+            <a href="mailto:devyomofficial@gmail.com">
+              devyomofficial@gmail.com
+            </a>
+          </p>
+          <p>
+            અમે તમારી વિનંતી અને પ્રશ્નનો યોગ્ય જવાબ આપવા પ્રયત્ન કરીશું.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <h2>DEVYOM</h2>
+      <p>દિવ્ય ભક્તિ · શાશ્વત જ્ઞાન</p>
+      <p>સનાતન સંસ્કૃતિ અને આધ્યાત્મિક જ્ઞાનને સમર્પિત.</p>
+
+      <div class="gold-divider">
+        <span></span><i class="diamond"></i><span></span>
+      </div>
+
+      <p>
+        <a href="index.html">હોમ</a> |
+        <a href="index.html#about">એપ વિશે</a> |
+        <a href="index.html#contact">સંપર્ક</a>
+      </p>
+
+      <p>
+        <a href="mailto:devyomofficial@gmail.com">
+          ✉ devyomofficial@gmail.com
+        </a>
+      </p>
+
+      <p class="footer-copy">
+        © <span id="currentYear"></span> DEVYOM. સર્વાધિકાર સુરક્ષિત.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const yearElement = document.getElementById("currentYear");
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
+</script>
+
 </body>
 </html>
