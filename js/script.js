@@ -5,7 +5,7 @@ const DEVYOM_CONFIG = {
 };
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Current year
+  // Footer year
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
@@ -27,13 +27,16 @@ document.addEventListener("DOMContentLoaded", () => {
         primaryNav.classList.remove("open");
         navToggle.setAttribute("aria-expanded", "false");
 
-        navLinks.forEach((item) => item.classList.remove("active"));
+        navLinks.forEach((item) => {
+          item.classList.remove("active");
+        });
+
         link.classList.add("active");
       });
     });
   }
 
-  // Scroll reveal
+  // Reveal elements
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -55,12 +58,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Image fallback
   document.querySelectorAll("img.has-fallback").forEach((img) => {
-    const hideImage = () => img.classList.add("is-missing");
+    const showFallback = () => {
+      img.classList.add("is-missing");
+    };
 
-    img.addEventListener("error", hideImage);
+    img.addEventListener("error", showFallback);
 
     if (img.complete && img.naturalWidth === 0) {
-      hideImage();
+      showFallback();
     }
   });
 
@@ -76,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Day and night theme preview
+  // Day and night preview
   const themeBtn = document.getElementById("simThemeToggle");
   const simScreen = document.getElementById("simScreen");
   const themeLabel = document.getElementById("themeModeLabel");
@@ -86,22 +91,49 @@ document.addEventListener("DOMContentLoaded", () => {
       const isDay = simScreen.classList.toggle("day-mode");
 
       themeLabel.textContent = isDay
-        ? "દિવસ પત્ર થીમ ચાલુ છે"
+        ? "દિવસની થીમ ચાલુ છે"
         : "રાત્રિ રાજસી થીમ ચાલુ છે";
     });
   }
 
-  // Jaap elements
+  // Jaap language tabs
   const langTabs = document.querySelectorAll(".lang-tab");
   const mantraDisplay = document.getElementById("mantraDisplay");
 
+  if (mantraDisplay) {
+    const sanskritText = mantraDisplay.querySelector(".mantra-sa");
+    const gujaratiText = mantraDisplay.querySelector(".mantra-gu");
+
+    langTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        langTabs.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+
+        const mode = tab.dataset.lang;
+
+        if (sanskritText) {
+          sanskritText.style.display =
+            mode === "gu" ? "none" : "block";
+        }
+
+        if (gujaratiText) {
+          gujaratiText.style.display =
+            mode === "sa" ? "none" : "block";
+        }
+      });
+    });
+  }
+
+  // Jaap counter
   const jaapCountEl = document.getElementById("jaapCount");
   const jaapTargetEl = document.getElementById("jaapTarget");
   const jaapMalaDoneEl = document.getElementById("jaapMalaDone");
 
   const jaapIncBtn = document.getElementById("jaapIncrementBtn");
   const jaapResetBtn = document.getElementById("jaapResetBtn");
-
   const malaTapArea = document.getElementById("malaTapArea");
   const malaRing = document.getElementById("malaProgressRing");
 
@@ -110,45 +142,22 @@ document.addEventListener("DOMContentLoaded", () => {
   let count = 0;
   let target = 108;
   let malas = 0;
+  let pulseTimer = null;
 
-  // Mantra language selection
-  langTabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      langTabs.forEach((item) => item.classList.remove("active"));
-      tab.classList.add("active");
-
-      if (!mantraDisplay) return;
-
-      const mode = tab.dataset.lang;
-      const sanskrit = mantraDisplay.querySelector(".mantra-sa");
-      const gujarati = mantraDisplay.querySelector(".mantra-gu");
-
-      if (sanskrit) {
-        sanskrit.style.display = mode === "gu" ? "none" : "block";
-      }
-
-      if (gujarati) {
-        gujarati.style.display = mode === "sa" ? "none" : "block";
-      }
-    });
-  });
-
-  // Update Jaap display
   function updateJaapDisplay() {
     if (jaapCountEl) {
-      jaapCountEl.textContent = count;
+      jaapCountEl.textContent = String(count);
     }
 
     if (jaapTargetEl) {
-      jaapTargetEl.textContent = target;
+      jaapTargetEl.textContent = String(target);
     }
 
     if (jaapMalaDoneEl) {
-      jaapMalaDoneEl.textContent = malas;
+      jaapMalaDoneEl.textContent = String(malas);
     }
   }
 
-  // Count one Jaap
   function incrementJaap() {
     count += 1;
 
@@ -162,9 +171,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (malaRing) {
       malaRing.classList.add("pulse");
 
-      setTimeout(() => {
+      if (pulseTimer) {
+        clearTimeout(pulseTimer);
+      }
+
+      pulseTimer = setTimeout(() => {
         malaRing.classList.remove("pulse");
-      }, 120);
+      }, 140);
     }
   }
 
@@ -176,7 +189,6 @@ document.addEventListener("DOMContentLoaded", () => {
     malaTapArea.addEventListener("click", incrementJaap);
   }
 
-  // Reset Jaap
   if (jaapResetBtn) {
     jaapResetBtn.addEventListener("click", () => {
       count = 0;
@@ -185,52 +197,51 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Select Jaap target
   targetPills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      targetPills.forEach((item) => item.classList.remove("active"));
-      pill.classList.add("active");
+      const newTarget = Number(pill.dataset.target);
 
-      const selectedTarget = Number(pill.dataset.target);
-
-      if (!Number.isFinite(selectedTarget) || selectedTarget <= 0) {
+      if (!Number.isFinite(newTarget) || newTarget < 1) {
         return;
       }
 
-      target = selectedTarget;
+      targetPills.forEach((item) => {
+        item.classList.remove("active");
+      });
+
+      pill.classList.add("active");
+
+      target = newTarget;
       count = 0;
+
       updateJaapDisplay();
     });
   });
 
+  updateJaapDisplay();
+
   // APK download
   const apkBtn = document.getElementById("apkDownloadBtn");
   const apkNote = document.getElementById("apkStatusNote");
-  const versionElement = document.getElementById("appVersionText");
 
-  if (versionElement) {
-    versionElement.textContent = DEVYOM_CONFIG.appVersion;
-  }
-
-  if (apkBtn) {
-    const downloadUrl = DEVYOM_CONFIG.apkDownloadUrl.trim();
-
-    if (downloadUrl !== "") {
-      apkBtn.href = downloadUrl;
+  if (DEVYOM_CONFIG.apkDownloadUrl.trim() !== "") {
+    if (apkBtn) {
+      apkBtn.href = DEVYOM_CONFIG.apkDownloadUrl.trim();
       apkBtn.setAttribute("download", "DEVYOM.apk");
+    }
+
+    if (apkNote) {
+      apkNote.textContent =
+        "સુરક્ષિત ઓફિશિયલ Android APK ફાઇલ";
+    }
+  } else if (apkBtn) {
+    apkBtn.addEventListener("click", (event) => {
+      event.preventDefault();
 
       if (apkNote) {
-        apkNote.textContent = "સુરક્ષિત ઓફિશિયલ Android APK ફાઇલ";
+        apkNote.textContent =
+          "APK ડાઉનલોડ લિંક ટૂંક સમયમાં અહીં ઉપલબ્ધ થશે.";
       }
-    } else {
-      apkBtn.addEventListener("click", (event) => {
-        event.preventDefault();
-
-        if (apkNote) {
-          apkNote.textContent =
-            "APK ડાઉનલોડ લિંક ટૂંક સમયમાં અહીં ઉપલબ્ધ થશે.";
-        }
-      });
-    }
+    });
   }
 });
