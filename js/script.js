@@ -1,6 +1,6 @@
 const DEVYOM_CONFIG = {
-apkDownloadUrl: "https://github.com/Milanahir4578/Devyora/releases/download/v1.0.1/DVYOM-v1.0.1.apk",
-appVersion: "1.0.1"};
+  apkDownloadUrl: "https://github.com/Milanahir4578/Devyom-apk-/releases/download/v1.0.1/DVYOM-v1.0.1.apk",
+  appVersion: "1.0.1"};
 
 document.addEventListener("DOMContentLoaded", () => {
   // Footer year
