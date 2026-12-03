@@ -1,7 +1,7 @@
 
 const DEVYOM_CONFIG = {
-  apkDownloadUrl: "https://github.com/Milanahir4578/Devyora/releases/download/v1.0.0/DEVYOM-v1.0.0.apk",
-  appVersion: "1.0.0"
+  apkDownloadUrl: "https://github.com/Milanahir4578/Devyora/releases/download/v1.0.1/DEVYOM-v1.0.1.apk",
+  appVersion: "1.0.1"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -232,7 +232,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (apkNote) {
       apkNote.textContent =
-        "DEVYOM v1.0.0 · સુરક્ષિત ઓફિશિયલ Android APK ડાઉનલોડ";
+        `DEVYOM v${DEVYOM_CONFIG.appVersion} · સુરક્ષિત ઓફિશિયલ Android APK ડાઉનલોડ`;
     }
   } else if (apkBtn) {
     apkBtn.addEventListener("click", (event) => {
